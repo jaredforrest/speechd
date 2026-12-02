@@ -43,6 +43,15 @@ LT_PREREQ([2.2])
 LT_INIT([dlopen])
 AC_CONFIG_SRCDIR([src/server/speechd.c])
 AC_CONFIG_HEADERS([config.h])
+
+AC_ARG_WITH([generic-shell],
+    [AS_HELP_STRING([--with-generic-shell=PATH], [shell for generic module commands (default: /bin/sh)])],
+    [case "$withval" in
+         /*) generic_shell="$withval" ;;
+         *) AC_MSG_ERROR([--with-generic-shell requires an absolute path]) ;;
+     esac],
+    [generic_shell=/bin/sh])
+AC_DEFINE_UNQUOTED([GENERIC_SHELL], ["$generic_shell"], [Shell for generic module commands])
 AM_GNU_GETTEXT_VERSION([0.19.8])
 AM_GNU_GETTEXT([external])
 if test "$ac_cv_path_MSGFMT" = ":"
